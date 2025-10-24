@@ -1,0 +1,104 @@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yedi Süper</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 30px;
+    background-color: #fafafa;
+  }
+  table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 20px auto;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+  td[contenteditable="true"] {
+    background-color: #e8f0fe;
+  }
+</style>
+</head>
+<body>
+
+<h2>Yedi Süper</h2>
+<div id="login">
+  <p>Sonuç girmek için şifreyi girin:</p>
+  <input type="password" id="password">
+  <button onclick="giris()">Tamam</button>
+  <p id="uyari" style="color:red;"></p>
+</div>
+
+<div id="tablo" style="display:none;">
+  <table id="puanTablosu">
+    <thead>
+      <tr>
+        <th>Takım</th>
+        <th>O</th>
+        <th>G</th>
+        <th>B</th>
+        <th>M</th>
+        <th>AG</th>
+        <th>YG</th>
+        <th>Av</th>
+        <th>P</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Zamazingo</td><td>0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td>0</td><td>0</td></tr>
+      <tr><td>Babalar</td><td>0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td>0</td><td>0</td></tr>
+      <tr><td>Dereboyu</td><td>0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td>0</td><td>0</td></tr>
+      <tr><td>KNGL</td><td>0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td contenteditable="true">0</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const sifre = "superyedi";
+
+function giris() {
+  const input = document.getElementById("password").value;
+  if (input === sifre) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("tablo").style.display = "block";
+  } else {
+    document.getElementById("uyari").innerText = "Hatalı şifre! Tekrar deneyin.";
+  }
+}
+
+function hesaplaPuan() {
+  const table = document.getElementById("puanTablosu");
+  const rows = table.tBodies[0].rows;
+  for (let row of rows) {
+    const G = parseInt(row.cells[2].innerText) || 0;
+    const B = parseInt(row.cells[3].innerText) || 0;
+    const M = parseInt(row.cells[4].innerText) || 0;
+    const AG = parseInt(row.cells[5].innerText) || 0;
+    const YG = parseInt(row.cells[6].innerText) || 0;
+    row.cells[1].innerText = G + B + M;
+    row.cells[7].innerText = AG - YG;
+    row.cells[8].innerText = G * 3 + B;
+  }
+  let sortedRows = Array.from(rows).sort((a,b)=>{
+    const P1=parseInt(a.cells[8].innerText), P2=parseInt(b.cells[8].innerText);
+    if(P2!==P1) return P2-P1;
+    return parseInt(b.cells[7].innerText)-parseInt(a.cells[7].innerText);
+  });
+  for(let i=0;i<sortedRows.length;i++) table.tBodies[0].appendChild(sortedRows[i]);
+}
+document.getElementById("puanTablosu").addEventListener("input", hesaplaPuan);
+</script>
+
+</body>
+</html>
